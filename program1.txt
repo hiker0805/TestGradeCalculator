@@ -1,0 +1,56 @@
+// Lennon Hoffman
+// CS 121
+// Program 1
+#include <iostream>
+#include <fstream>
+#include <iomanip>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+double calculateAverage(const vector<double>& testGrades, const vector<double>& assignmentGrades, double finalExamGrade) {
+    double totalPoints = 0;
+    for (double grade : testGrades) {
+        totalPoints += grade;
+    }
+    for (double grade : assignmentGrades) {
+        totalPoints += grade;
+    }
+    totalPoints += finalExamGrade;
+    return totalPoints / 5.75;
+}
+
+int main() {
+    string firstName, lastName;
+    vector<double> testGrades(3), assignmentGrades(3);
+    double finalExamGrade;
+    cout << "Enter student's first name: ";
+    cin >> firstName;
+    cout << "Enter student's last name: ";
+    cin >> lastName;
+    for (int i = 0; i < 3; ++i) {
+        cout << "Enter grade for test " << i + 1 << " (out of 100): ";
+        cin >> testGrades[i];
+    }
+    for (int i = 0; i < 3; ++i) {
+        cout << "Enter grade for assignment " << i + 1 << " (out of 25): ";
+        cin >> assignmentGrades[i];
+    }
+    cout << "Enter grade for final exam (out of 200): ";
+    cin >> finalExamGrade;
+    double average = calculateAverage(testGrades, assignmentGrades, finalExamGrade);
+    string fileName = firstName + "_" + lastName + ".txt";
+    ofstream outFile(fileName);
+    if (outFile.is_open()) {
+        outFile << "Student: " << lastName << ", " << firstName << endl;
+        outFile << fixed << setprecision(2);
+        outFile << "Final average = " << setw(10) << average << endl;
+        outFile.close();
+        cout << "Report saved to " << fileName << endl;
+    } else {
+        cout << "Unable to open file for writing." << endl;
+    }
+
+    return 0;
+}
